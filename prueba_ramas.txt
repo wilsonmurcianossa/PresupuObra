@@ -1,1 +1,2 @@
 Version del archivo desde la rama master.
+Version del archivo desde la rama prueba-conflicto.
