@@ -1,2 +1,3 @@
 Mi primera practica de control de versiones con Git en PresupuObra. Ahora estoy aprendiendo a modificar archivos.
-Esta modificacion esta guardada temporalmente con git stash.git status
+Esta modificacion esta guardada temporalmente con git stash.
+Estoy aprendiendo a comparar versiones utilizando git diff.
