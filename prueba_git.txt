@@ -1,2 +1,1 @@
 Mi primera practica de control de versiones con Git en PresupuObra. Ahora estoy aprendiendo a modificar archivos.
-Esta linea sera utilizada para practicar git revert.
