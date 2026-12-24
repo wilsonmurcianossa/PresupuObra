@@ -24,6 +24,12 @@ from app.motor.calculador import (
     calcular_proyecto_con_actividades
 )
 
+from app.motor.validador_integral import (
+    validar_entrada_presupuesto,
+    validar_actividades_presupuesto,
+    validar_resultados_presupuesto
+)
+
 @contextmanager
 def conexion_para_procesamiento(conexion=None):
     """
@@ -160,6 +166,17 @@ def procesar_lote_calculo(
                 actividades_por_elemento
             )
 
+            informe_entrada = validar_entrada_presupuesto(
+                elementos,
+                actividades_por_elemento
+            )
+
+            if not informe_entrada.aprobado:
+                raise ValueError(
+                    "Validación integral de entrada rechazada: "
+                    f"{informe_entrada.como_dict()}"
+                )
+
             # 2. Consultar y validar las actividades.
             actividades_cache = {}
 
@@ -174,6 +191,16 @@ def procesar_lote_calculo(
                             conexion=conexion_actual
                         )
                     )
+
+                    informe_actividades = validar_actividades_presupuesto(
+                        actividades_cache
+                    )
+
+                    if not informe_actividades.aprobado:
+                        raise ValueError(
+                            "Validación integral de actividades rechazada: "
+                            f"{informe_actividades.como_dict()}"
+                        )
 
             # 3. Crear lote.
             lote = crear_lote_calculo(
@@ -204,6 +231,16 @@ def procesar_lote_calculo(
                     if not resultados:
                         raise ValueError(
                             "El motor no produjo resultados."
+                        )
+
+                    informe_resultados = validar_resultados_presupuesto(
+                        resultados
+                    )
+
+                    if not informe_resultados.aprobado:
+                        raise ValueError(
+                            "Validación integral de resultados rechazada: "
+                            f"{informe_resultados.como_dict()}"
                         )
 
                     # 5. Preparar resultados.
@@ -305,6 +342,17 @@ def procesar_lote_con_conexion_propia(
                 actividades_por_elemento
             )
 
+            informe_entrada = validar_entrada_presupuesto(
+                elementos,
+                actividades_por_elemento
+            )
+
+            if not informe_entrada.aprobado:
+                raise ValueError(
+                    "Validación integral de entrada rechazada: "
+                    f"{informe_entrada.como_dict()}"
+                )
+
             actividades_cache = {}
 
             for codigo in set(actividades_por_elemento.values()):
@@ -317,6 +365,16 @@ def procesar_lote_con_conexion_propia(
                             codigo_normalizado,
                             conexion=conexion_validacion
                         )
+                    )
+
+                informe_actividades = validar_actividades_presupuesto(
+                    actividades_cache
+                )
+
+                if not informe_actividades.aprobado:
+                    raise ValueError(
+                        "Validación integral de actividades rechazada: "
+                        f"{informe_actividades.como_dict()}"
                     )
 
     # 2. Crear y confirmar el lote mediante conexión propia.
@@ -379,6 +437,16 @@ def procesar_lote_con_conexion_propia(
                 if not resultados:
                     raise ValueError(
                         "El motor no produjo resultados."
+                    )
+
+                informe_resultados = validar_resultados_presupuesto(
+                    resultados
+                )
+
+                if not informe_resultados.aprobado:
+                    raise ValueError(
+                        "Validación integral de resultados rechazada: "
+                        f"{informe_resultados.como_dict()}"
                     )
 
                 resultados_db = []

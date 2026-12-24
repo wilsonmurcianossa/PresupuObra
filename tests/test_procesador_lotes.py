@@ -2,8 +2,6 @@
 from contextlib import nullcontext, contextmanager
 from unittest.mock import MagicMock, patch
 from types import SimpleNamespace
-
-
 import pytest
 
 from app.motor.procesador_lotes import (
@@ -13,6 +11,39 @@ from app.motor.procesador_lotes import (
 from app.motor.procesador_lotes import (
     validar_asignaciones_actividades
 )
+
+from decimal import Decimal
+
+
+def crear_elemento_falso(elemento_id=1):
+    return SimpleNamespace(
+        id=elemento_id,
+        tipo_elemento="MURO",
+        largo_m=Decimal("4.00"),
+        ancho_m=None,
+        altura_m=Decimal("2.50"),
+        espesor_m=Decimal("0.12"),
+        cantidad=Decimal("1"),
+        estado_elemento="NUEVO",
+        snapshot={
+            "proyecto": {"id": 1},
+            "elemento": {"id": elemento_id}
+        }
+    )
+
+def crear_actividad_falsa():
+    return {
+        "actividad_id": 1,
+        "actividad_codigo": "MAM_MURO_001",
+        "actividad_nombre": "Levantamiento de muro",
+        "actividad_unidad_id": 2,
+        "actividad_unidad_codigo": "M2",
+        "actividad_magnitud": "AREA",
+        "formula_id": None,
+        "formula_codigo": None,
+        "regla_codigo": "REG_MAM_MURO_001",
+        "tipo_regla": "ESPECIAL"
+    }
 
 @pytest.fixture(autouse=True)
 def conexion_procesamiento_simulada(monkeypatch):
@@ -43,9 +74,10 @@ def crear_resultado_falso(
     return SimpleNamespace(
         elemento_id=elemento_id,
         actividad_codigo=actividad_codigo,
-        cantidad_calculada=8.91,
+        cantidad_calculada=Decimal("8.91"),
         cantidad_ajustada=None,
-        cantidad_final=8.91,
+        cantidad_final=Decimal("8.91"),
+        unidad="M2",
         parametros={
             "area_bruta": 12.0,
             "area_vanos": 3.09,
@@ -78,7 +110,7 @@ def crear_lote_finalizado_falso():
 def test_procesamiento_exitoso():
 
     elementos = [
-        SimpleNamespace(id=1)
+        crear_elemento_falso(1)
     ]
 
     actividades = {
@@ -102,9 +134,15 @@ def test_procesamiento_exitoso():
         "app.motor.procesador_lotes.consultar_actividad_activa",
         return_value={
             "actividad_id": 1,
+            "actividad_codigo": "MAM_MURO_001",
             "actividad_nombre": "Levantamiento de muro",
             "actividad_unidad_id": 2,
-            "formula_id": None
+            "actividad_unidad_codigo": "M2",
+            "actividad_magnitud": "AREA",
+            "formula_id": None,
+            "formula_codigo": None,
+            "regla_codigo": "REG_MAM_MURO_001",
+            "tipo_regla": "ESPECIAL"
         }
     ), patch(
         "app.motor.procesador_lotes.guardar_y_finalizar_lote",
@@ -143,7 +181,10 @@ def test_error_durante_el_calculo():
 
     with patch(
         "app.motor.procesador_lotes.consultar_elementos_proyecto",
-        return_value=[SimpleNamespace(id=1)]
+        return_value=[crear_elemento_falso(1)]
+    ), patch(
+        "app.motor.procesador_lotes.consultar_actividad_activa",
+        return_value=crear_actividad_falsa()
     ), patch(
         "app.motor.procesador_lotes.crear_lote_calculo",
         return_value=crear_lote_falso()
@@ -173,7 +214,7 @@ def test_error_durante_la_persistencia():
 
     with patch(
         "app.motor.procesador_lotes.consultar_elementos_proyecto",
-        return_value=[SimpleNamespace(id=1)]
+        return_value=[crear_elemento_falso(1)]
     ), patch(
         "app.motor.procesador_lotes.crear_lote_calculo",
         return_value=crear_lote_falso()
@@ -182,12 +223,7 @@ def test_error_durante_la_persistencia():
         return_value=[crear_resultado_falso()]
     ), patch(
         "app.motor.procesador_lotes.consultar_actividad_activa",
-        return_value={
-            "actividad_id": 1,
-            "actividad_nombre": "Levantamiento de muro",
-            "actividad_unidad_id": 2,
-            "formula_id": None
-        }
+        return_value=crear_actividad_falsa()
     ), patch(
         "app.motor.procesador_lotes.guardar_y_finalizar_lote",
         side_effect=RuntimeError("Error de persistencia")
@@ -212,8 +248,8 @@ def test_error_durante_la_persistencia():
 
 def test_elemento_sin_actividad_asignada():
     elementos = [
-        SimpleNamespace(id=1),
-        SimpleNamespace(id=2)
+        crear_elemento_falso(1),
+        crear_elemento_falso(2)
     ]
 
     actividades = {
@@ -229,8 +265,8 @@ def test_elemento_sin_actividad_asignada():
 
 def test_asignacion_a_elemento_ajeno_al_proyecto():
     elementos = [
-        SimpleNamespace(id=1),
-        SimpleNamespace(id=2)
+        crear_elemento_falso(1),
+        crear_elemento_falso(2)
     ]
 
     actividades = {
@@ -248,8 +284,8 @@ def test_asignacion_a_elemento_ajeno_al_proyecto():
 
 def test_codigo_actividad_invalido():
     elementos = [
-        SimpleNamespace(id=1),
-        SimpleNamespace(id=2)
+        crear_elemento_falso(1),
+        crear_elemento_falso(2)
     ]
 
     actividades = {
@@ -268,7 +304,7 @@ def test_actividad_inexistente_no_crea_lote():
 
     with patch(
         "app.motor.procesador_lotes.consultar_elementos_proyecto",
-        return_value=[SimpleNamespace(id=1)]
+        return_value=[crear_elemento_falso(1)]
     ), patch(
         "app.motor.procesador_lotes.consultar_actividad_activa",
         side_effect=ValueError(
@@ -296,7 +332,7 @@ def test_actividad_inactiva_no_crea_lote():
 
     with patch(
         "app.motor.procesador_lotes.consultar_elementos_proyecto",
-        return_value=[SimpleNamespace(id=1)]
+        return_value=[crear_elemento_falso(1)]
     ), patch(
         "app.motor.procesador_lotes.consultar_actividad_activa",
         side_effect=ValueError(
