@@ -701,7 +701,12 @@ def test_procesamiento_integral_marca_error_si_falla_persistencia(
     # Simular dos resultados:
     # el primero tiene un elemento válido;
     # el segundo utiliza un elemento inexistente.
-    def calcular_con_error(elementos, actividades_por_elemento, conexion=None):
+    def calcular_con_error(
+        elementos,
+        actividades_por_elemento,
+        conexion=None,
+        actividades_cache=None
+    ):
         return [
             ResultadoCantidad(
                 elemento_id=1,
@@ -878,7 +883,8 @@ def test_procesamiento_conexion_propia_persiste_error(
     def calcular_con_error(
         elementos,
         actividades_por_elemento,
-        conexion=None
+        conexion=None,
+        actividades_cache=None
     ):
         return [
             ResultadoCantidad(
@@ -1073,13 +1079,15 @@ def test_serialization_failure_registra_lote_error(
     def calcular_y_generar_conflicto(
         elementos,
         actividades_por_elemento,
-        conexion=None
+        conexion=None,
+        actividades_cache=None
     ):
         # Ejecutar primero el cálculo real.
         resultados = calculador_original(
             elementos,
             actividades_por_elemento,
-            conexion=conexion
+            conexion=conexion,
+            actividades_cache=actividades_cache
         )
 
         # La conexión A ya tiene su snapshot REPEATABLE READ.

@@ -192,15 +192,16 @@ def procesar_lote_calculo(
                         )
                     )
 
-                    informe_actividades = validar_actividades_presupuesto(
-                        actividades_cache
-                    )
+            # Validar después de completar la caché.
+            informe_actividades = validar_actividades_presupuesto(
+                actividades_cache
+            )
 
-                    if not informe_actividades.aprobado:
-                        raise ValueError(
-                            "Validación integral de actividades rechazada: "
-                            f"{informe_actividades.como_dict()}"
-                        )
+            if not informe_actividades.aprobado:
+                raise ValueError(
+                    "Validación integral de actividades rechazada: "
+                    f"{informe_actividades.como_dict()}"
+                )
 
             # 3. Crear lote.
             lote = crear_lote_calculo(
@@ -225,7 +226,8 @@ def procesar_lote_calculo(
                     resultados = calcular_proyecto_con_actividades(
                         elementos,
                         actividades_por_elemento,
-                        conexion=conexion_actual
+                        conexion=conexion_actual,
+                        actividades_cache=actividades_cache
                     )
 
                     if not resultados:
@@ -367,15 +369,28 @@ def procesar_lote_con_conexion_propia(
                         )
                     )
 
-                informe_actividades = validar_actividades_presupuesto(
-                    actividades_cache
+            # Validar después de consultar todas las actividades.
+            informe_actividades = validar_actividades_presupuesto(
+                actividades_cache
+            )
+
+            if not informe_actividades.aprobado:
+                raise ValueError(
+                    "Validación integral de actividades rechazada: "
+                    f"{informe_actividades.como_dict()}"
                 )
 
-                if not informe_actividades.aprobado:
-                    raise ValueError(
-                        "Validación integral de actividades rechazada: "
-                        f"{informe_actividades.como_dict()}"
-                    )
+            # Validar las actividades del snapshot actual.
+            informe_actividades = validar_actividades_presupuesto(
+                actividades_cache
+            )
+
+            if not informe_actividades.aprobado:
+                raise ValueError(
+                    "Validación integral de actividades rechazada: "
+                    f"{informe_actividades.como_dict()}"
+                )
+
 
     # 2. Crear y confirmar el lote mediante conexión propia.
     lote = crear_lote_calculo(
@@ -413,6 +428,9 @@ def procesar_lote_con_conexion_propia(
                     actividades_por_elemento
                 )
 
+                # Consultar las actividades dentro del snapshot
+                # de la transacción de cálculo.
+
                 actividades_cache = {}
 
                 for codigo in set(actividades_por_elemento.values()):
@@ -427,11 +445,33 @@ def procesar_lote_con_conexion_propia(
                             )
                         )
 
+                # Validar las actividades consultadas.
+                informe_actividades = validar_actividades_presupuesto(
+                    actividades_cache
+                )
+
+                if not informe_actividades.aprobado:
+                    raise ValueError(
+                        "Validación integral de actividades rechazada: "
+                        f"{informe_actividades.como_dict()}"
+                    )
+
+                informe_actividades = validar_actividades_presupuesto(
+                    actividades_cache
+                )
+
+                if not informe_actividades.aprobado:
+                    raise ValueError(
+                        "Validación integral de actividades rechazada: "
+                        f"{informe_actividades.como_dict()}"
+                    )
+
                 # 4. Calcular cantidades.
                 resultados = calcular_proyecto_con_actividades(
                     elementos,
                     actividades_por_elemento,
-                    conexion=conexion_calculo
+                    conexion=conexion_calculo,
+                    actividades_cache=actividades_cache
                 )
 
                 if not resultados:

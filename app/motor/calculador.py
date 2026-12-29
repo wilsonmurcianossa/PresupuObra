@@ -132,18 +132,20 @@ from app.modelos.resultado_cantidad import ResultadoCantidad
 def calcular_elemento_con_actividad(
     elemento,
     actividad_codigo,
-    conexion=None
+    conexion=None,
+    actividad=None
 ):
     """
     Calcula un elemento utilizando la actividad,
     la regla y la configuración recuperadas de PostgreSQL.
     """
 
-    # 1. Consultar actividad y regla.
-    actividad = consultar_actividad_activa(
-        actividad_codigo,
-        conexion=conexion
-    )
+    # 1. Utilizar actividad suministrada o consultar PostgreSQL.
+    if actividad is None:
+        actividad = consultar_actividad_activa(
+            actividad_codigo,
+            conexion=conexion
+        )
 
     # 2. Validar configuración.
     validar_actividad(actividad)
@@ -174,7 +176,23 @@ def calcular_elemento_con_actividad(
             vanos
         )
 
-        cantidad_total = datos_calculo["area_neta"]
+
+        resultado_configurado = configuracion.get(
+            "resultado",
+            "AREA_NETA"
+        )
+
+        if resultado_configurado == "AREA_BRUTA":
+            cantidad_total = datos_calculo["area_bruta"]
+
+        elif resultado_configurado == "AREA_NETA":
+            cantidad_total = datos_calculo["area_neta"]
+
+        else:
+            raise ValueError(
+                f"Resultado de muro no soportado: {resultado_configurado}"
+            )
+
 
         parametros_resultado = {
             "actividad_id": actividad["actividad_id"],
@@ -274,15 +292,18 @@ def calcular_elemento_con_actividad(
         )
     )
 
-
 def calcular_proyecto_con_actividades(
     elementos,
     actividades_por_elemento,
-    conexion=None
+    conexion=None,
+    actividades_cache=None
 ):
     """
     Calcula los elementos utilizando asignaciones explícitas
     de elemento_id a actividad_codigo.
+
+    Si se suministra actividades_cache, reutiliza las actividades
+    previamente consultadas desde PostgreSQL.
     """
 
     resultados = []
@@ -299,10 +320,17 @@ def calcular_proyecto_con_actividades(
                 "no tiene una actividad asignada."
             )
 
+        actividad = None
+
+        if actividades_cache is not None:
+            codigo_normalizado = actividad_codigo.strip().upper()
+            actividad = actividades_cache.get(codigo_normalizado)
+
         resultado = calcular_elemento_con_actividad(
             elemento,
             actividad_codigo,
-            conexion=conexion
+            conexion=conexion,
+            actividad=actividad
         )
 
         resultados.append(resultado)

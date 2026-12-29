@@ -1,8 +1,20 @@
 
+from contextlib import nullcontext
+
 from app.database import obtener_conexion
 
 
-def consultar_formula_activa(codigo: str):
+def consultar_formula_activa(
+    codigo: str,
+    conexion=None
+):
+    """
+    Consulta una fórmula activa y su unidad de resultado
+    vigente desde PostgreSQL.
+
+    Si recibe una conexión externa, la reutiliza sin cerrarla.
+    Si no recibe conexión, obtiene una conexión propia.
+    """
 
     sql = """
         SELECT
@@ -31,9 +43,14 @@ def consultar_formula_activa(codigo: str):
           AND u.activo = TRUE
     """
 
-    with obtener_conexion() as conexion:
-        with conexion.cursor() as cursor:
+    contexto = (
+        obtener_conexion()
+        if conexion is None
+        else nullcontext(conexion)
+    )
 
+    with contexto as conexion_actual:
+        with conexion_actual.cursor() as cursor:
             cursor.execute(sql, (codigo,))
             formula = cursor.fetchone()
 
