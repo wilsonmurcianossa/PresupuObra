@@ -1,3 +1,4 @@
+from app.excepciones import ErrorValidacion
 
 def validar_elemento(elemento):
     errores = []
@@ -21,4 +22,4 @@ def validar_elemento(elemento):
         errores.append("La cantidad debe ser mayor que cero.")
 
     if errores:
-        raise ValueError(" ".join(errores))
+        raise ErrorValidacion(" ".join(errores))

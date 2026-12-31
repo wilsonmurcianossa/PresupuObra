@@ -1,6 +1,7 @@
 
 import os
 from dotenv import load_dotenv
+from app.excepciones import ErrorEntrada
 
 # Leer las variables del archivo .env
 load_dotenv()
@@ -24,11 +25,16 @@ def obtener_configuracion():
     ]
 
     if faltantes:
-        raise ValueError(
+        raise ErrorEntrada(
             "Faltan variables de configuracion: "
             + ", ".join(faltantes)
         )
 
-    configuracion["port"] = int(configuracion["port"])
+    try:
+        configuracion["port"] = int(configuracion["port"])
+    except ValueError as error:
+        raise ErrorEntrada(
+            "La variable DB_PORT debe contener un número entero."
+        ) from error
 
     return configuracion

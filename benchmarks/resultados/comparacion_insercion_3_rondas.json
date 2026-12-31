@@ -1,0 +1,2839 @@
+{
+  "base_datos": "presupuobra_test",
+  "modo": "rollback",
+  "rondas": 3,
+  "resultados": [
+    {
+      "elementos": 10,
+      "proyecto_id": 3,
+      "tiempo_total_segundos": 0.200988,
+      "metricas": {
+        "consultar_elementos": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.00932,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consultar_actividad": {
+          "llamadas": 2,
+          "tiempo_segundos": 0.007386,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consultar_vanos": {
+          "llamadas": 0,
+          "tiempo_segundos": 0.0,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consultar_vanos_masivo": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.011606,
+          "elementos_con_vanos": 3,
+          "vanos_recuperados": 6
+        },
+        "crear_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.002728,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "calcular_proyecto": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.000392,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "guardar_finalizar_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.017945,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_duplicados": {
+          "llamadas": 1,
+          "tiempo_segundos": 6e-06,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "bloquear_verificar_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.001328,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "preparar_parametros_json": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.000511,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "executemany_insercion": {
+          "llamadas": 0,
+          "tiempo_segundos": 0.0,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "copy_insercion": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.011998,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consulta_contadores": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.001848,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "actualizar_finalizar_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.001688,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_asignaciones": {
+          "llamadas": 1,
+          "tiempo_segundos": 2.2e-05,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_entrada": {
+          "llamadas": 1,
+          "tiempo_segundos": 8.4e-05,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_actividades": {
+          "llamadas": 1,
+          "tiempo_segundos": 2.8e-05,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_resultados": {
+          "llamadas": 1,
+          "tiempo_segundos": 3.2e-05,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        }
+      },
+      "resultado_calculado": 10,
+      "metodo": "copy",
+      "ronda": 1
+    },
+    {
+      "elementos": 100,
+      "proyecto_id": 4,
+      "tiempo_total_segundos": 0.211559,
+      "metricas": {
+        "consultar_elementos": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.014211,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consultar_actividad": {
+          "llamadas": 2,
+          "tiempo_segundos": 0.007729,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consultar_vanos": {
+          "llamadas": 0,
+          "tiempo_segundos": 0.0,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consultar_vanos_masivo": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.002176,
+          "elementos_con_vanos": 25,
+          "vanos_recuperados": 50
+        },
+        "crear_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.002742,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "calcular_proyecto": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.001889,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "guardar_finalizar_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.042442,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_duplicados": {
+          "llamadas": 1,
+          "tiempo_segundos": 2.4e-05,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "bloquear_verificar_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.000861,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "preparar_parametros_json": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.001491,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "executemany_insercion": {
+          "llamadas": 0,
+          "tiempo_segundos": 0.0,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "copy_insercion": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.035795,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consulta_contadores": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.002012,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "actualizar_finalizar_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.001607,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_asignaciones": {
+          "llamadas": 1,
+          "tiempo_segundos": 2.9e-05,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_entrada": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.000346,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_actividades": {
+          "llamadas": 1,
+          "tiempo_segundos": 1.9e-05,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_resultados": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.000167,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        }
+      },
+      "resultado_calculado": 100,
+      "metodo": "copy",
+      "ronda": 1
+    },
+    {
+      "elementos": 1000,
+      "proyecto_id": 5,
+      "tiempo_total_segundos": 0.53008,
+      "metricas": {
+        "consultar_elementos": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.095458,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consultar_actividad": {
+          "llamadas": 2,
+          "tiempo_segundos": 0.005289,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consultar_vanos": {
+          "llamadas": 0,
+          "tiempo_segundos": 0.0,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consultar_vanos_masivo": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.00624,
+          "elementos_con_vanos": 250,
+          "vanos_recuperados": 500
+        },
+        "crear_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.001758,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "calcular_proyecto": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.018393,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "guardar_finalizar_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.215329,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_duplicados": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.000541,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "bloquear_verificar_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.001118,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "preparar_parametros_json": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.015584,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "executemany_insercion": {
+          "llamadas": 0,
+          "tiempo_segundos": 0.0,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "copy_insercion": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.193406,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consulta_contadores": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.001968,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "actualizar_finalizar_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.001588,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_asignaciones": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.000206,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_entrada": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.011652,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_actividades": {
+          "llamadas": 1,
+          "tiempo_segundos": 1.9e-05,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_resultados": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.001817,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        }
+      },
+      "resultado_calculado": 1000,
+      "metodo": "copy",
+      "ronda": 1
+    },
+    {
+      "elementos": 10000,
+      "proyecto_id": 6,
+      "tiempo_total_segundos": 5.084827,
+      "metricas": {
+        "consultar_elementos": {
+          "llamadas": 1,
+          "tiempo_segundos": 1.136946,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consultar_actividad": {
+          "llamadas": 2,
+          "tiempo_segundos": 0.007449,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consultar_vanos": {
+          "llamadas": 0,
+          "tiempo_segundos": 0.0,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consultar_vanos_masivo": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.040335,
+          "elementos_con_vanos": 2500,
+          "vanos_recuperados": 5000
+        },
+        "crear_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.001907,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "calcular_proyecto": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.218299,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "guardar_finalizar_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 2.352743,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_duplicados": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.006175,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "bloquear_verificar_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.001051,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "preparar_parametros_json": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.161626,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "executemany_insercion": {
+          "llamadas": 0,
+          "tiempo_segundos": 0.0,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "copy_insercion": {
+          "llamadas": 1,
+          "tiempo_segundos": 2.169282,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consulta_contadores": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.007556,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "actualizar_finalizar_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.001566,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_asignaciones": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.002787,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_entrada": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.806076,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_actividades": {
+          "llamadas": 1,
+          "tiempo_segundos": 1.4e-05,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_resultados": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.019201,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        }
+      },
+      "resultado_calculado": 10000,
+      "metodo": "copy",
+      "ronda": 1
+    },
+    {
+      "elementos": 10,
+      "proyecto_id": 3,
+      "tiempo_total_segundos": 0.16795,
+      "metricas": {
+        "consultar_elementos": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.006261,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consultar_actividad": {
+          "llamadas": 2,
+          "tiempo_segundos": 0.007172,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consultar_vanos": {
+          "llamadas": 0,
+          "tiempo_segundos": 0.0,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consultar_vanos_masivo": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.002285,
+          "elementos_con_vanos": 3,
+          "vanos_recuperados": 6
+        },
+        "crear_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.001798,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "calcular_proyecto": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.00051,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "guardar_finalizar_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.016513,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_duplicados": {
+          "llamadas": 1,
+          "tiempo_segundos": 4e-06,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "bloquear_verificar_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.000824,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "preparar_parametros_json": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.00027,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "executemany_insercion": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.012318,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "copy_insercion": {
+          "llamadas": 0,
+          "tiempo_segundos": 0.0,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consulta_contadores": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.001234,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "actualizar_finalizar_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.001448,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_asignaciones": {
+          "llamadas": 1,
+          "tiempo_segundos": 1.7e-05,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_entrada": {
+          "llamadas": 1,
+          "tiempo_segundos": 7.7e-05,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_actividades": {
+          "llamadas": 1,
+          "tiempo_segundos": 1.6e-05,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_resultados": {
+          "llamadas": 1,
+          "tiempo_segundos": 4.2e-05,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        }
+      },
+      "resultado_calculado": 10,
+      "metodo": "executemany",
+      "ronda": 1
+    },
+    {
+      "elementos": 100,
+      "proyecto_id": 4,
+      "tiempo_total_segundos": 0.204994,
+      "metricas": {
+        "consultar_elementos": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.014332,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consultar_actividad": {
+          "llamadas": 2,
+          "tiempo_segundos": 0.008642,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consultar_vanos": {
+          "llamadas": 0,
+          "tiempo_segundos": 0.0,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consultar_vanos_masivo": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.002089,
+          "elementos_con_vanos": 25,
+          "vanos_recuperados": 50
+        },
+        "crear_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.002411,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "calcular_proyecto": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.002189,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "guardar_finalizar_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.042993,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_duplicados": {
+          "llamadas": 1,
+          "tiempo_segundos": 5.2e-05,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "bloquear_verificar_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.000939,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "preparar_parametros_json": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.001637,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "executemany_insercion": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.036648,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "copy_insercion": {
+          "llamadas": 0,
+          "tiempo_segundos": 0.0,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consulta_contadores": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.001639,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "actualizar_finalizar_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.001435,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_asignaciones": {
+          "llamadas": 1,
+          "tiempo_segundos": 3.1e-05,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_entrada": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.000354,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_actividades": {
+          "llamadas": 1,
+          "tiempo_segundos": 1.2e-05,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_resultados": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.000181,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        }
+      },
+      "resultado_calculado": 100,
+      "metodo": "executemany",
+      "ronda": 1
+    },
+    {
+      "elementos": 1000,
+      "proyecto_id": 5,
+      "tiempo_total_segundos": 0.606363,
+      "metricas": {
+        "consultar_elementos": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.092602,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consultar_actividad": {
+          "llamadas": 2,
+          "tiempo_segundos": 0.005363,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consultar_vanos": {
+          "llamadas": 0,
+          "tiempo_segundos": 0.0,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consultar_vanos_masivo": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.005325,
+          "elementos_con_vanos": 250,
+          "vanos_recuperados": 500
+        },
+        "crear_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.00196,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "calcular_proyecto": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.017876,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "guardar_finalizar_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.305513,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_duplicados": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.00059,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "bloquear_verificar_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.000877,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "preparar_parametros_json": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.019158,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "executemany_insercion": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.28004,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "copy_insercion": {
+          "llamadas": 0,
+          "tiempo_segundos": 0.0,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consulta_contadores": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.001449,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "actualizar_finalizar_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.001977,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_asignaciones": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.000234,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_entrada": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.010443,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_actividades": {
+          "llamadas": 1,
+          "tiempo_segundos": 1.7e-05,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_resultados": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.002009,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        }
+      },
+      "resultado_calculado": 1000,
+      "metodo": "executemany",
+      "ronda": 1
+    },
+    {
+      "elementos": 10000,
+      "proyecto_id": 6,
+      "tiempo_total_segundos": 5.982233,
+      "metricas": {
+        "consultar_elementos": {
+          "llamadas": 1,
+          "tiempo_segundos": 1.01515,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consultar_actividad": {
+          "llamadas": 2,
+          "tiempo_segundos": 0.007582,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consultar_vanos": {
+          "llamadas": 0,
+          "tiempo_segundos": 0.0,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consultar_vanos_masivo": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.039028,
+          "elementos_con_vanos": 2500,
+          "vanos_recuperados": 5000
+        },
+        "crear_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.001953,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "calcular_proyecto": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.223748,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "guardar_finalizar_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 3.31265,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_duplicados": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.006083,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "bloquear_verificar_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.001078,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "preparar_parametros_json": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.159969,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "executemany_insercion": {
+          "llamadas": 1,
+          "tiempo_segundos": 3.129637,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "copy_insercion": {
+          "llamadas": 0,
+          "tiempo_segundos": 0.0,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consulta_contadores": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.008649,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "actualizar_finalizar_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.002231,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_asignaciones": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.003318,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_entrada": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.824267,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_actividades": {
+          "llamadas": 1,
+          "tiempo_segundos": 1.7e-05,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_resultados": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.0204,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        }
+      },
+      "resultado_calculado": 10000,
+      "metodo": "executemany",
+      "ronda": 1
+    },
+    {
+      "elementos": 10,
+      "proyecto_id": 3,
+      "tiempo_total_segundos": 0.158754,
+      "metricas": {
+        "consultar_elementos": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.006892,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consultar_actividad": {
+          "llamadas": 2,
+          "tiempo_segundos": 0.007,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consultar_vanos": {
+          "llamadas": 0,
+          "tiempo_segundos": 0.0,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consultar_vanos_masivo": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.00196,
+          "elementos_con_vanos": 3,
+          "vanos_recuperados": 6
+        },
+        "crear_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.001825,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "calcular_proyecto": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.000427,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "guardar_finalizar_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.014269,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_duplicados": {
+          "llamadas": 1,
+          "tiempo_segundos": 4e-06,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "bloquear_verificar_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.000847,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "preparar_parametros_json": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.000249,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "executemany_insercion": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.010422,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "copy_insercion": {
+          "llamadas": 0,
+          "tiempo_segundos": 0.0,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consulta_contadores": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.001227,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "actualizar_finalizar_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.001167,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_asignaciones": {
+          "llamadas": 1,
+          "tiempo_segundos": 1.6e-05,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_entrada": {
+          "llamadas": 1,
+          "tiempo_segundos": 7.7e-05,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_actividades": {
+          "llamadas": 1,
+          "tiempo_segundos": 1.4e-05,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_resultados": {
+          "llamadas": 1,
+          "tiempo_segundos": 2.6e-05,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        }
+      },
+      "resultado_calculado": 10,
+      "metodo": "executemany",
+      "ronda": 2
+    },
+    {
+      "elementos": 100,
+      "proyecto_id": 4,
+      "tiempo_total_segundos": 0.221461,
+      "metricas": {
+        "consultar_elementos": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.015789,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consultar_actividad": {
+          "llamadas": 2,
+          "tiempo_segundos": 0.008273,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consultar_vanos": {
+          "llamadas": 0,
+          "tiempo_segundos": 0.0,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consultar_vanos_masivo": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.00288,
+          "elementos_con_vanos": 25,
+          "vanos_recuperados": 50
+        },
+        "crear_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.002246,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "calcular_proyecto": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.002083,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "guardar_finalizar_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.046487,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_duplicados": {
+          "llamadas": 1,
+          "tiempo_segundos": 2.4e-05,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "bloquear_verificar_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.000923,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "preparar_parametros_json": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.001623,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "executemany_insercion": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.039821,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "copy_insercion": {
+          "llamadas": 0,
+          "tiempo_segundos": 0.0,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consulta_contadores": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.001419,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "actualizar_finalizar_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.001934,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_asignaciones": {
+          "llamadas": 1,
+          "tiempo_segundos": 2.5e-05,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_entrada": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.00034,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_actividades": {
+          "llamadas": 1,
+          "tiempo_segundos": 1.3e-05,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_resultados": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.000179,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        }
+      },
+      "resultado_calculado": 100,
+      "metodo": "executemany",
+      "ronda": 2
+    },
+    {
+      "elementos": 1000,
+      "proyecto_id": 5,
+      "tiempo_total_segundos": 0.617048,
+      "metricas": {
+        "consultar_elementos": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.091045,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consultar_actividad": {
+          "llamadas": 2,
+          "tiempo_segundos": 0.005915,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consultar_vanos": {
+          "llamadas": 0,
+          "tiempo_segundos": 0.0,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consultar_vanos_masivo": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.005321,
+          "elementos_con_vanos": 250,
+          "vanos_recuperados": 500
+        },
+        "crear_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.001723,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "calcular_proyecto": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.017825,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "guardar_finalizar_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.319138,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_duplicados": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.000522,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "bloquear_verificar_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.001156,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "preparar_parametros_json": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.01643,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "executemany_insercion": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.295738,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "copy_insercion": {
+          "llamadas": 0,
+          "tiempo_segundos": 0.0,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consulta_contadores": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.001699,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "actualizar_finalizar_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.002124,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_asignaciones": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.000255,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_entrada": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.010412,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_actividades": {
+          "llamadas": 1,
+          "tiempo_segundos": 2.3e-05,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_resultados": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.002001,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        }
+      },
+      "resultado_calculado": 1000,
+      "metodo": "executemany",
+      "ronda": 2
+    },
+    {
+      "elementos": 10000,
+      "proyecto_id": 6,
+      "tiempo_total_segundos": 5.877062,
+      "metricas": {
+        "consultar_elementos": {
+          "llamadas": 1,
+          "tiempo_segundos": 1.15449,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consultar_actividad": {
+          "llamadas": 2,
+          "tiempo_segundos": 0.008876,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consultar_vanos": {
+          "llamadas": 0,
+          "tiempo_segundos": 0.0,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consultar_vanos_masivo": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.039145,
+          "elementos_con_vanos": 2500,
+          "vanos_recuperados": 5000
+        },
+        "crear_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.00198,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "calcular_proyecto": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.2339,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "guardar_finalizar_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 3.083738,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_duplicados": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.007197,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "bloquear_verificar_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.000941,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "preparar_parametros_json": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.174534,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "executemany_insercion": {
+          "llamadas": 1,
+          "tiempo_segundos": 2.882455,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "copy_insercion": {
+          "llamadas": 0,
+          "tiempo_segundos": 0.0,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consulta_contadores": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.011814,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "actualizar_finalizar_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.00167,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_asignaciones": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.00362,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_entrada": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.852253,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_actividades": {
+          "llamadas": 1,
+          "tiempo_segundos": 1.3e-05,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_resultados": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.020308,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        }
+      },
+      "resultado_calculado": 10000,
+      "metodo": "executemany",
+      "ronda": 2
+    },
+    {
+      "elementos": 10,
+      "proyecto_id": 3,
+      "tiempo_total_segundos": 0.164383,
+      "metricas": {
+        "consultar_elementos": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.007032,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consultar_actividad": {
+          "llamadas": 2,
+          "tiempo_segundos": 0.007637,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consultar_vanos": {
+          "llamadas": 0,
+          "tiempo_segundos": 0.0,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consultar_vanos_masivo": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.001712,
+          "elementos_con_vanos": 3,
+          "vanos_recuperados": 6
+        },
+        "crear_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.002283,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "calcular_proyecto": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.000488,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "guardar_finalizar_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.014671,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_duplicados": {
+          "llamadas": 1,
+          "tiempo_segundos": 4e-06,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "bloquear_verificar_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.00095,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "preparar_parametros_json": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.000238,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "executemany_insercion": {
+          "llamadas": 0,
+          "tiempo_segundos": 0.0,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "copy_insercion": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.010523,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consulta_contadores": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.001407,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "actualizar_finalizar_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.001178,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_asignaciones": {
+          "llamadas": 1,
+          "tiempo_segundos": 1.2e-05,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_entrada": {
+          "llamadas": 1,
+          "tiempo_segundos": 4.6e-05,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_actividades": {
+          "llamadas": 1,
+          "tiempo_segundos": 1.2e-05,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_resultados": {
+          "llamadas": 1,
+          "tiempo_segundos": 4.2e-05,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        }
+      },
+      "resultado_calculado": 10,
+      "metodo": "copy",
+      "ronda": 2
+    },
+    {
+      "elementos": 100,
+      "proyecto_id": 4,
+      "tiempo_total_segundos": 0.204835,
+      "metricas": {
+        "consultar_elementos": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.017202,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consultar_actividad": {
+          "llamadas": 2,
+          "tiempo_segundos": 0.007415,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consultar_vanos": {
+          "llamadas": 0,
+          "tiempo_segundos": 0.0,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consultar_vanos_masivo": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.00164,
+          "elementos_con_vanos": 25,
+          "vanos_recuperados": 50
+        },
+        "crear_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.002465,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "calcular_proyecto": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.001995,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "guardar_finalizar_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.036459,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_duplicados": {
+          "llamadas": 1,
+          "tiempo_segundos": 3.2e-05,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "bloquear_verificar_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.001007,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "preparar_parametros_json": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.002383,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "executemany_insercion": {
+          "llamadas": 0,
+          "tiempo_segundos": 0.0,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "copy_insercion": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.029651,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consulta_contadores": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.001476,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "actualizar_finalizar_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.00136,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_asignaciones": {
+          "llamadas": 1,
+          "tiempo_segundos": 3e-05,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_entrada": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.00035,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_actividades": {
+          "llamadas": 1,
+          "tiempo_segundos": 1.3e-05,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_resultados": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.000196,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        }
+      },
+      "resultado_calculado": 100,
+      "metodo": "copy",
+      "ronda": 2
+    },
+    {
+      "elementos": 1000,
+      "proyecto_id": 5,
+      "tiempo_total_segundos": 0.505008,
+      "metricas": {
+        "consultar_elementos": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.103874,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consultar_actividad": {
+          "llamadas": 2,
+          "tiempo_segundos": 0.005657,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consultar_vanos": {
+          "llamadas": 0,
+          "tiempo_segundos": 0.0,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consultar_vanos_masivo": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.005003,
+          "elementos_con_vanos": 250,
+          "vanos_recuperados": 500
+        },
+        "crear_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.001733,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "calcular_proyecto": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.018361,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "guardar_finalizar_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.170543,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_duplicados": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.00055,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "bloquear_verificar_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.000898,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "preparar_parametros_json": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.017381,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "executemany_insercion": {
+          "llamadas": 0,
+          "tiempo_segundos": 0.0,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "copy_insercion": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.146336,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consulta_contadores": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.001688,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "actualizar_finalizar_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.001973,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_asignaciones": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.000229,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_entrada": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.010549,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_actividades": {
+          "llamadas": 1,
+          "tiempo_segundos": 1.6e-05,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_resultados": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.002223,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        }
+      },
+      "resultado_calculado": 1000,
+      "metodo": "copy",
+      "ronda": 2
+    },
+    {
+      "elementos": 10000,
+      "proyecto_id": 6,
+      "tiempo_total_segundos": 5.029089,
+      "metricas": {
+        "consultar_elementos": {
+          "llamadas": 1,
+          "tiempo_segundos": 1.033454,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consultar_actividad": {
+          "llamadas": 2,
+          "tiempo_segundos": 0.007886,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consultar_vanos": {
+          "llamadas": 0,
+          "tiempo_segundos": 0.0,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consultar_vanos_masivo": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.039106,
+          "elementos_con_vanos": 2500,
+          "vanos_recuperados": 5000
+        },
+        "crear_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.001793,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "calcular_proyecto": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.239913,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "guardar_finalizar_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 2.374727,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_duplicados": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.005845,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "bloquear_verificar_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.001148,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "preparar_parametros_json": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.219539,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "executemany_insercion": {
+          "llamadas": 0,
+          "tiempo_segundos": 0.0,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "copy_insercion": {
+          "llamadas": 1,
+          "tiempo_segundos": 2.131727,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consulta_contadores": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.009339,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "actualizar_finalizar_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.002412,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_asignaciones": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.003316,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_entrada": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.814636,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_actividades": {
+          "llamadas": 1,
+          "tiempo_segundos": 1.7e-05,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_resultados": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.020605,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        }
+      },
+      "resultado_calculado": 10000,
+      "metodo": "copy",
+      "ronda": 2
+    },
+    {
+      "elementos": 10,
+      "proyecto_id": 3,
+      "tiempo_total_segundos": 0.162364,
+      "metricas": {
+        "consultar_elementos": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.006061,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consultar_actividad": {
+          "llamadas": 2,
+          "tiempo_segundos": 0.008813,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consultar_vanos": {
+          "llamadas": 0,
+          "tiempo_segundos": 0.0,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consultar_vanos_masivo": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.001707,
+          "elementos_con_vanos": 3,
+          "vanos_recuperados": 6
+        },
+        "crear_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.002204,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "calcular_proyecto": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.000407,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "guardar_finalizar_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.01126,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_duplicados": {
+          "llamadas": 1,
+          "tiempo_segundos": 4e-06,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "bloquear_verificar_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.000798,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "preparar_parametros_json": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.000225,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "executemany_insercion": {
+          "llamadas": 0,
+          "tiempo_segundos": 0.0,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "copy_insercion": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.007515,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consulta_contadores": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.001243,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "actualizar_finalizar_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.001103,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_asignaciones": {
+          "llamadas": 1,
+          "tiempo_segundos": 1.1e-05,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_entrada": {
+          "llamadas": 1,
+          "tiempo_segundos": 4.5e-05,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_actividades": {
+          "llamadas": 1,
+          "tiempo_segundos": 1.6e-05,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_resultados": {
+          "llamadas": 1,
+          "tiempo_segundos": 2.5e-05,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        }
+      },
+      "resultado_calculado": 10,
+      "metodo": "copy",
+      "ronda": 3
+    },
+    {
+      "elementos": 100,
+      "proyecto_id": 4,
+      "tiempo_total_segundos": 0.197257,
+      "metricas": {
+        "consultar_elementos": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.013078,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consultar_actividad": {
+          "llamadas": 2,
+          "tiempo_segundos": 0.008485,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consultar_vanos": {
+          "llamadas": 0,
+          "tiempo_segundos": 0.0,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consultar_vanos_masivo": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.00282,
+          "elementos_con_vanos": 25,
+          "vanos_recuperados": 50
+        },
+        "crear_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.002233,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "calcular_proyecto": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.00197,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "guardar_finalizar_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.03149,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_duplicados": {
+          "llamadas": 1,
+          "tiempo_segundos": 2.4e-05,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "bloquear_verificar_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.000968,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "preparar_parametros_json": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.001907,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "executemany_insercion": {
+          "llamadas": 0,
+          "tiempo_segundos": 0.0,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "copy_insercion": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.025191,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consulta_contadores": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.001379,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "actualizar_finalizar_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.001365,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_asignaciones": {
+          "llamadas": 1,
+          "tiempo_segundos": 2.9e-05,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_entrada": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.00037,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_actividades": {
+          "llamadas": 1,
+          "tiempo_segundos": 1.3e-05,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_resultados": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.000185,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        }
+      },
+      "resultado_calculado": 100,
+      "metodo": "copy",
+      "ronda": 3
+    },
+    {
+      "elementos": 1000,
+      "proyecto_id": 5,
+      "tiempo_total_segundos": 0.487583,
+      "metricas": {
+        "consultar_elementos": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.100551,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consultar_actividad": {
+          "llamadas": 2,
+          "tiempo_segundos": 0.004808,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consultar_vanos": {
+          "llamadas": 0,
+          "tiempo_segundos": 0.0,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consultar_vanos_masivo": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.00605,
+          "elementos_con_vanos": 250,
+          "vanos_recuperados": 500
+        },
+        "crear_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.002231,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "calcular_proyecto": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.018583,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "guardar_finalizar_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.174707,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_duplicados": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.00059,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "bloquear_verificar_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.000964,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "preparar_parametros_json": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.015845,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "executemany_insercion": {
+          "llamadas": 0,
+          "tiempo_segundos": 0.0,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "copy_insercion": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.151656,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consulta_contadores": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.00179,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "actualizar_finalizar_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.002052,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_asignaciones": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.000211,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_entrada": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.010322,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_actividades": {
+          "llamadas": 1,
+          "tiempo_segundos": 1.8e-05,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_resultados": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.001999,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        }
+      },
+      "resultado_calculado": 1000,
+      "metodo": "copy",
+      "ronda": 3
+    },
+    {
+      "elementos": 10000,
+      "proyecto_id": 6,
+      "tiempo_total_segundos": 5.405332,
+      "metricas": {
+        "consultar_elementos": {
+          "llamadas": 1,
+          "tiempo_segundos": 1.003934,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consultar_actividad": {
+          "llamadas": 2,
+          "tiempo_segundos": 0.008132,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consultar_vanos": {
+          "llamadas": 0,
+          "tiempo_segundos": 0.0,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consultar_vanos_masivo": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.043226,
+          "elementos_con_vanos": 2500,
+          "vanos_recuperados": 5000
+        },
+        "crear_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.002482,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "calcular_proyecto": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.199315,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "guardar_finalizar_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 2.639963,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_duplicados": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.0063,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "bloquear_verificar_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.001188,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "preparar_parametros_json": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.16924,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "executemany_insercion": {
+          "llamadas": 0,
+          "tiempo_segundos": 0.0,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "copy_insercion": {
+          "llamadas": 1,
+          "tiempo_segundos": 2.438812,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consulta_contadores": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.012017,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "actualizar_finalizar_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.003096,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_asignaciones": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.003945,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_entrada": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.896497,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_actividades": {
+          "llamadas": 1,
+          "tiempo_segundos": 1.9e-05,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_resultados": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.021361,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        }
+      },
+      "resultado_calculado": 10000,
+      "metodo": "copy",
+      "ronda": 3
+    },
+    {
+      "elementos": 10,
+      "proyecto_id": 3,
+      "tiempo_total_segundos": 0.187372,
+      "metricas": {
+        "consultar_elementos": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.009113,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consultar_actividad": {
+          "llamadas": 2,
+          "tiempo_segundos": 0.006622,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consultar_vanos": {
+          "llamadas": 0,
+          "tiempo_segundos": 0.0,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consultar_vanos_masivo": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.001834,
+          "elementos_con_vanos": 3,
+          "vanos_recuperados": 6
+        },
+        "crear_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.001771,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "calcular_proyecto": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.000336,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "guardar_finalizar_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.015898,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_duplicados": {
+          "llamadas": 1,
+          "tiempo_segundos": 5e-06,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "bloquear_verificar_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.001045,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "preparar_parametros_json": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.000428,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "executemany_insercion": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.011402,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "copy_insercion": {
+          "llamadas": 0,
+          "tiempo_segundos": 0.0,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consulta_contadores": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.001328,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "actualizar_finalizar_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.001165,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_asignaciones": {
+          "llamadas": 1,
+          "tiempo_segundos": 1.3e-05,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_entrada": {
+          "llamadas": 1,
+          "tiempo_segundos": 6.2e-05,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_actividades": {
+          "llamadas": 1,
+          "tiempo_segundos": 2e-05,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_resultados": {
+          "llamadas": 1,
+          "tiempo_segundos": 2.6e-05,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        }
+      },
+      "resultado_calculado": 10,
+      "metodo": "executemany",
+      "ronda": 3
+    },
+    {
+      "elementos": 100,
+      "proyecto_id": 4,
+      "tiempo_total_segundos": 0.261259,
+      "metricas": {
+        "consultar_elementos": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.021614,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consultar_actividad": {
+          "llamadas": 2,
+          "tiempo_segundos": 0.0088,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consultar_vanos": {
+          "llamadas": 0,
+          "tiempo_segundos": 0.0,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consultar_vanos_masivo": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.003224,
+          "elementos_con_vanos": 25,
+          "vanos_recuperados": 50
+        },
+        "crear_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.002784,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "calcular_proyecto": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.002196,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "guardar_finalizar_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.062425,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_duplicados": {
+          "llamadas": 1,
+          "tiempo_segundos": 5.2e-05,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "bloquear_verificar_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.000924,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "preparar_parametros_json": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.002388,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "executemany_insercion": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.054493,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "copy_insercion": {
+          "llamadas": 0,
+          "tiempo_segundos": 0.0,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consulta_contadores": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.002025,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "actualizar_finalizar_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.001854,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_asignaciones": {
+          "llamadas": 1,
+          "tiempo_segundos": 3.3e-05,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_entrada": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.000428,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_actividades": {
+          "llamadas": 1,
+          "tiempo_segundos": 1.5e-05,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_resultados": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.000209,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        }
+      },
+      "resultado_calculado": 100,
+      "metodo": "executemany",
+      "ronda": 3
+    },
+    {
+      "elementos": 1000,
+      "proyecto_id": 5,
+      "tiempo_total_segundos": 0.7269,
+      "metricas": {
+        "consultar_elementos": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.090693,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consultar_actividad": {
+          "llamadas": 2,
+          "tiempo_segundos": 0.005965,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consultar_vanos": {
+          "llamadas": 0,
+          "tiempo_segundos": 0.0,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consultar_vanos_masivo": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.005097,
+          "elementos_con_vanos": 250,
+          "vanos_recuperados": 500
+        },
+        "crear_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.001891,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "calcular_proyecto": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.018558,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "guardar_finalizar_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.402728,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_duplicados": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.000608,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "bloquear_verificar_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.001179,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "preparar_parametros_json": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.024703,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "executemany_insercion": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.371216,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "copy_insercion": {
+          "llamadas": 0,
+          "tiempo_segundos": 0.0,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consulta_contadores": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.001438,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "actualizar_finalizar_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.002269,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_asignaciones": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.000317,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_entrada": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.011891,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_actividades": {
+          "llamadas": 1,
+          "tiempo_segundos": 1.7e-05,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_resultados": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.001992,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        }
+      },
+      "resultado_calculado": 1000,
+      "metodo": "executemany",
+      "ronda": 3
+    },
+    {
+      "elementos": 10000,
+      "proyecto_id": 6,
+      "tiempo_total_segundos": 6.432093,
+      "metricas": {
+        "consultar_elementos": {
+          "llamadas": 1,
+          "tiempo_segundos": 1.188932,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consultar_actividad": {
+          "llamadas": 2,
+          "tiempo_segundos": 0.007259,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consultar_vanos": {
+          "llamadas": 0,
+          "tiempo_segundos": 0.0,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consultar_vanos_masivo": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.065002,
+          "elementos_con_vanos": 2500,
+          "vanos_recuperados": 5000
+        },
+        "crear_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.001905,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "calcular_proyecto": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.187285,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "guardar_finalizar_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 3.557255,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_duplicados": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.006022,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "bloquear_verificar_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.001192,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "preparar_parametros_json": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.15744,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "executemany_insercion": {
+          "llamadas": 1,
+          "tiempo_segundos": 3.377843,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "copy_insercion": {
+          "llamadas": 0,
+          "tiempo_segundos": 0.0,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "consulta_contadores": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.007248,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "actualizar_finalizar_lote": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.00156,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_asignaciones": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.003522,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_entrada": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.84874,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_actividades": {
+          "llamadas": 1,
+          "tiempo_segundos": 1.7e-05,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        },
+        "validar_resultados": {
+          "llamadas": 1,
+          "tiempo_segundos": 0.020183,
+          "elementos_con_vanos": 0,
+          "vanos_recuperados": 0
+        }
+      },
+      "resultado_calculado": 10000,
+      "metodo": "executemany",
+      "ronda": 3
+    }
+  ]
+}

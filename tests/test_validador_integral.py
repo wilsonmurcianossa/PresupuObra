@@ -1,13 +1,15 @@
-
 from decimal import Decimal
 from types import SimpleNamespace
 
 from app.motor.validador_integral import (
+    HallazgoValidacion,
+    InformeValidacion,
+    SeveridadValidacion,
+    EstadoValidacion,
     validar_entrada_presupuesto,
     validar_actividades_presupuesto,
     validar_resultados_presupuesto,
 )
-
 
 def crear_elemento(
     elemento_id=1,
@@ -854,3 +856,203 @@ def test_resultado_con_cantidad_calculada_cero():
     assert informe.aprobado is True
     assert len(informe.errores) == 0
 
+def test_hallazgo_como_dict():
+    hallazgo = HallazgoValidacion(
+        codigo="VAL-001",
+        severidad=SeveridadValidacion.ERROR,
+        etapa="ENTRADA",
+        mensaje="Error de prueba",
+        elemento_id=1,
+        actividad_codigo="MAM_MURO_001",
+        campo="largo_m",
+    )
+
+    resultado = hallazgo.como_dict()
+
+    assert resultado["codigo"] == "VAL-001"
+    assert resultado["severidad"] == "ERROR"
+    assert resultado["etapa"] == "ENTRADA"
+    assert resultado["elemento_id"] == 1
+    assert resultado["actividad_codigo"] == "MAM_MURO_001"
+    assert resultado["campo"] == "largo_m"
+    assert resultado["mensaje"] == "Error de prueba"
+
+
+def test_informe_informacion():
+    informe = InformeValidacion()
+
+    informe.agregar(
+        codigo="VAL-INF-001",
+        severidad="INFORMACION",
+        etapa="ENTRADA",
+        mensaje="Información de prueba",
+    )
+
+    assert len(informe.informacion) == 1
+    assert informe.aprobado is True
+    assert informe.estado == EstadoValidacion.APROBADO
+
+
+def test_informe_como_dict():
+    informe = InformeValidacion()
+
+    informe.agregar(
+        codigo="VAL-001",
+        severidad="ERROR",
+        etapa="ENTRADA",
+        mensaje="Error de prueba",
+    )
+
+    informe.agregar(
+        codigo="VAL-002",
+        severidad="ADVERTENCIA",
+        etapa="ENTRADA",
+        mensaje="Advertencia de prueba",
+    )
+
+    informe.agregar(
+        codigo="VAL-003",
+        severidad="INFORMACION",
+        etapa="ENTRADA",
+        mensaje="Información de prueba",
+    )
+
+    resultado = informe.como_dict()
+
+    assert resultado["aprobado"] is False
+    assert resultado["estado"] == "RECHAZADO"
+    assert resultado["total_hallazgos"] == 3
+    assert len(resultado["errores"]) == 1
+    assert len(resultado["advertencias"]) == 1
+    assert len(resultado["informacion"]) == 1
+
+
+def test_elemento_con_dimension_float():
+    elemento = crear_elemento(
+        ancho=2.5
+    )
+
+    informe = validar_entrada_presupuesto(
+        [elemento],
+        {1: "MAM_MURO_001"}
+    )
+
+    assert informe.aprobado is False
+    assert any(
+        hallazgo.codigo == "VAL-DIM-001"
+        and hallazgo.campo == "ancho_m"
+        for hallazgo in informe.errores
+    )
+
+
+def test_asignaciones_no_son_diccionario():
+    elemento = crear_elemento()
+
+    informe = validar_entrada_presupuesto(
+        [elemento],
+        ["MAM_MURO_001"]
+    )
+
+    assert informe.aprobado is False
+    assert any(
+        hallazgo.codigo == "VAL-ENT-002"
+        for hallazgo in informe.errores
+    )
+
+def test_asignacion_con_codigo_actividad_invalido():
+    elemento = crear_elemento()
+
+    informe = validar_entrada_presupuesto(
+        [elemento],
+        {1: ""}
+    )
+
+    assert informe.aprobado is False
+    assert any(
+        hallazgo.codigo == "VAL-ACT-003"
+        for hallazgo in informe.errores
+    )
+def test_actividades_no_son_diccionario():
+    informe = validar_actividades_presupuesto(
+        ["MAM_MURO_001"]
+    )
+
+    assert informe.aprobado is False
+    assert any(
+        hallazgo.codigo == "VAL-ACT-004"
+        for hallazgo in informe.errores
+    )
+def test_actividad_individual_no_es_diccionario():
+    informe = validar_actividades_presupuesto(
+        {"MAM_MURO_001": "actividad_invalida"}
+    )
+
+    assert informe.aprobado is False
+    assert any(
+        hallazgo.codigo == "VAL-ACT-005"
+        for hallazgo in informe.errores
+    )
+
+def test_resultados_presupuesto_vacios():
+    informe = validar_resultados_presupuesto([])
+
+    assert informe.aprobado is False
+    assert any(
+        hallazgo.codigo == "VAL-RES-001"
+        for hallazgo in informe.errores
+    )
+
+def test_resultado_con_cantidad_ajustada_invalida():
+    resultado = crear_resultado(
+        calculada=Decimal("10.0000"),
+        ajustada=10.5,
+        final=Decimal("10.0000")
+    )
+
+    informe = validar_resultados_presupuesto([resultado])
+
+    assert informe.aprobado is False
+    assert any(
+        hallazgo.codigo == "VAL-RES-006"
+        for hallazgo in informe.errores
+    )
+
+def test_resultado_con_observaciones_no_textuales():
+    resultado = crear_resultado(
+        observaciones=12345
+    )
+
+    informe = validar_resultados_presupuesto([resultado])
+
+    assert informe.aprobado is True
+    assert any(
+        hallazgo.codigo == "VAL-RES-011"
+        for hallazgo in informe.hallazgos
+    )
+    assert len(informe.advertencias) == 1
+
+def test_excepcion_al_validar_elemento(monkeypatch):
+    import app.motor.validador_integral as modulo
+
+    elemento = crear_elemento()
+
+    def validar_elemento_con_error(elemento):
+        raise ValueError("Error simulado de validación.")
+
+    monkeypatch.setattr(
+        modulo,
+        "validar_elemento",
+        validar_elemento_con_error
+    )
+
+    informe = validar_entrada_presupuesto(
+        [elemento],
+        {1: "MAM_MURO_001"}
+    )
+
+    assert informe.aprobado is False
+    assert any(
+        hallazgo.codigo == "VAL-ELE-002"
+        and "Error simulado de validación." in hallazgo.mensaje
+        for hallazgo in informe.errores
+    )

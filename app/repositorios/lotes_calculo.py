@@ -1,8 +1,15 @@
 
 import json
 from contextlib import nullcontext
-from app.database import obtener_conexion
 
+from app.database import obtener_conexion
+from app.excepciones import (
+    ErrorPersistencia,
+    ErrorTransaccion,
+    ErrorValidacion,
+)
+
+UMBRAL_COPY = 1000
 
 def crear_lote_calculo(
     proyecto_id: int,
@@ -112,7 +119,7 @@ def marcar_lote_error(
             lote = cursor.fetchone()
 
             if lote is None:
-                raise ValueError(
+                raise ErrorPersistencia(
                     f"No fue posible marcar el lote {lote_id} "
                     "como ERROR. Puede no existir o no estar PROCESANDO."
                 )
@@ -144,7 +151,7 @@ def validar_resultados_sin_duplicados(resultados):
         combinacion = (elemento_id, actividad_id)
 
         if combinacion in combinaciones:
-            raise ValueError(
+            raise ErrorValidacion(
                 "Resultado duplicado: "
                 f"elemento_id={elemento_id}, "
                 f"actividad_id={actividad_id}."
@@ -159,23 +166,23 @@ def guardar_y_finalizar_lote(
     conexion=None
 ) -> dict:
     """
-    Guarda todos los resultados y finaliza el lote
-    dentro de una única transacción PostgreSQL.
+    Guarda todos los resultados mediante inserción por lotes
+    y finaliza el lote dentro de una única transacción PostgreSQL.
     """
 
     validar_resultados_sin_duplicados(resultados)
 
     contexto = (
-    obtener_conexion()
-    if conexion is None
-    else nullcontext(conexion)
-)
+        obtener_conexion()
+        if conexion is None
+        else nullcontext(conexion)
+    )
 
     with contexto as conexion_actual:
 
         with conexion_actual.transaction(), conexion_actual.cursor() as cursor:
 
-            # 1. Bloquear y verificar el lote
+            # 1. Bloquear y verificar el lote.
             cursor.execute(
                 """
                 SELECT id, proyecto_id, estado
@@ -189,55 +196,33 @@ def guardar_y_finalizar_lote(
             lote = cursor.fetchone()
 
             if lote is None:
-                raise ValueError(
+                raise ErrorPersistencia(
                     f"No existe el lote {lote_id}."
                 )
 
             if lote["estado"] != "PROCESANDO":
-                raise ValueError(
+                raise ErrorTransaccion(
                     f"El lote {lote_id} no está PROCESANDO."
                 )
 
             proyecto_id = lote["proyecto_id"]
 
             if not resultados:
-                raise ValueError(
+                raise ErrorValidacion(
                     "No existen resultados para guardar."
                 )
 
-            # 2. Preparar INSERT
-            sql_insertar = """
-                INSERT INTO construccion.cantidad_obra (
-                    proyecto_id,
-                    lote_calculo_id,
-                    actividad_id,
-                    elemento_id,
-                    formula_id,
-                    descripcion,
-                    cantidad_calculada,
-                    cantidad_ajustada,
-                    cantidad_final,
-                    unidad_medida_id,
-                    parametros_calculo,
-                    observaciones
-                )
-                VALUES (
-                    %s, %s, %s, %s, %s, %s,
-                    %s, %s, %s, %s, %s::JSONB, %s
-                )
-                RETURNING id;
-            """
+            # 2. Preparar los parámetros de inserción.
+            parametros_lote = []
 
-            # 3. Insertar todos los resultados
             for resultado in resultados:
 
                 if resultado["proyecto_id"] != proyecto_id:
-                    raise ValueError(
+                    raise ErrorValidacion(
                         "El resultado pertenece a otro proyecto."
                     )
 
-                cursor.execute(
-                    sql_insertar,
+                parametros_lote.append(
                     (
                         proyecto_id,
                         lote_id,
@@ -256,14 +241,60 @@ def guardar_y_finalizar_lote(
                     )
                 )
 
-                registro = cursor.fetchone()
+            sql_insertar = """
+                INSERT INTO construccion.cantidad_obra (
+                    proyecto_id,
+                    lote_calculo_id,
+                    actividad_id,
+                    elemento_id,
+                    formula_id,
+                    descripcion,
+                    cantidad_calculada,
+                    cantidad_ajustada,
+                    cantidad_final,
+                    unidad_medida_id,
+                    parametros_calculo,
+                    observaciones
+                )
+                VALUES (
+                    %s, %s, %s, %s, %s, %s,
+                    %s, %s, %s, %s, %s::JSONB, %s
+                );
+            """
 
-                if registro is None:
-                    raise RuntimeError(
-                        "No fue posible insertar una cantidad."
+            # 3. Insertar los resultados mediante estrategia híbrida.
+            if len(parametros_lote) >= UMBRAL_COPY:
+
+                sql_copy = """
+                    COPY construccion.cantidad_obra (
+                        proyecto_id,
+                        lote_calculo_id,
+                        actividad_id,
+                        elemento_id,
+                        formula_id,
+                        descripcion,
+                        cantidad_calculada,
+                        cantidad_ajustada,
+                        cantidad_final,
+                        unidad_medida_id,
+                        parametros_calculo,
+                        observaciones
                     )
+                    FROM STDIN
+                """
 
-            # 4. Calcular contadores
+                with cursor.copy(sql_copy) as copia:
+                    for fila in parametros_lote:
+                        copia.write_row(fila)
+
+            else:
+
+                cursor.executemany(
+                    sql_insertar,
+                    parametros_lote
+                )
+
+            # 4. Calcular contadores.
             cursor.execute(
                 """
                 SELECT
@@ -277,7 +308,7 @@ def guardar_y_finalizar_lote(
 
             contadores = cursor.fetchone()
 
-            # 5. Finalizar el lote
+            # 5. Finalizar el lote.
             cursor.execute(
                 """
                 UPDATE construccion.lote_calculo
@@ -308,11 +339,8 @@ def guardar_y_finalizar_lote(
             lote_finalizado = cursor.fetchone()
 
             if lote_finalizado is None:
-                raise RuntimeError(
+                raise ErrorPersistencia(
                     "No fue posible finalizar el lote."
                 )
-
-            # El COMMIT automático ocurre al salir correctamente
-            # del contexto de conexión.
 
             return lote_finalizado

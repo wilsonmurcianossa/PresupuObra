@@ -2,6 +2,7 @@
 from contextlib import nullcontext
 
 from app.database import obtener_conexion
+from app.excepciones import ErrorFormula
 
 
 def consultar_formula_activa(
@@ -55,7 +56,7 @@ def consultar_formula_activa(
             formula = cursor.fetchone()
 
     if formula is None:
-        raise ValueError(
+        raise ErrorFormula(
             f"No existe una fórmula activa para el código: {codigo}"
         )
 

@@ -1,22 +1,23 @@
 
 from decimal import Decimal
+from app.excepciones import ErrorValidacion
 
 
 def calcular_area_muro(elemento):
     if elemento.largo_m is None:
-        raise ValueError("El muro no tiene largo definido.")
+        raise ErrorValidacion("El muro no tiene largo definido.")
 
     if elemento.altura_m is None:
-        raise ValueError("El muro no tiene altura definida.")
+        raise ErrorValidacion("El muro no tiene altura definida.")
 
     if elemento.largo_m <= 0:
-        raise ValueError("El largo del muro debe ser mayor que cero.")
+        raise ErrorValidacion("El largo del muro debe ser mayor que cero.")
 
     if elemento.altura_m <= 0:
-        raise ValueError("La altura del muro debe ser mayor que cero.")
+        raise ErrorValidacion("La altura del muro debe ser mayor que cero.")
 
     if elemento.cantidad <= 0:
-        raise ValueError("La cantidad de muros debe ser mayor que cero.")
+        raise ErrorValidacion("La cantidad de muros debe ser mayor que cero.")
 
     area = (
         elemento.largo_m
@@ -44,18 +45,24 @@ def calcular_area_neta_muro(elemento, vanos):
         altura = Decimal(str(elemento.altura_m))
         multiplicidad = Decimal(str(elemento.cantidad))
 
-    except (InvalidOperation, TypeError, ValueError):
-        raise ValueError("Las dimensiones del muro no son válidas.")
+    except (InvalidOperation, TypeError, ValueError) as error:
+        raise ErrorValidacion(
+            "Las dimensiones del muro no son válidas."
+        ) from error
 
     # Validar dimensiones.
     if not largo.is_finite() or not altura.is_finite():
-        raise ValueError("Las dimensiones deben ser valores finitos.")
+        raise ErrorValidacion(
+            "Las dimensiones deben ser valores finitos."
+        )
 
     if not multiplicidad.is_finite():
-        raise ValueError("La cantidad de muros debe ser finita.")
+        raise ErrorValidacion(
+            "La cantidad de muros debe ser finita."
+        )
 
     if largo <= 0 or altura <= 0 or multiplicidad <= 0:
-        raise ValueError(
+        raise ErrorValidacion(
             "El largo, la altura y la cantidad deben ser mayores que cero."
         )
 
@@ -78,12 +85,12 @@ def calcular_area_neta_muro(elemento, vanos):
             or not alto.is_finite()
             or not cantidad_vanos.is_finite()
         ):
-            raise ValueError(
+            raise ErrorValidacion(
                 f"Dimensiones no finitas en el vano {vano['codigo']}."
             )
 
         if ancho <= 0 or alto <= 0 or cantidad_vanos <= 0:
-            raise ValueError(
+            raise ErrorValidacion(
                 f"Dimensiones o cantidad inválidas en el vano {vano['codigo']}."
             )
 
@@ -104,7 +111,7 @@ def calcular_area_neta_muro(elemento, vanos):
 
     # Validar que los vanos no superen el área de un muro.
     if area_vanos_unitaria > area_bruta_unitaria:
-        raise ValueError(
+        raise ErrorValidacion(
             "El área de los vanos supera el área bruta del muro."
         )
 

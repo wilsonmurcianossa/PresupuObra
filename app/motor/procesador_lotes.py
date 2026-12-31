@@ -4,6 +4,14 @@ from psycopg import IsolationLevel
 from psycopg.pq import TransactionStatus
 
 from app.database import obtener_conexion
+
+from app.excepciones import (
+    ErrorPersistencia,
+    ErrorTransaccion,
+    ErrorValidacion,
+    ErrorCalculo,
+)
+
 from contextlib import contextmanager
 
 from app.repositorios.elementos import (
@@ -29,6 +37,8 @@ from app.motor.validador_integral import (
     validar_actividades_presupuesto,
     validar_resultados_presupuesto
 )
+
+from app.repositorios.vanos import consultar_vanos_elementos
 
 @contextmanager
 def conexion_para_procesamiento(conexion=None):
@@ -69,7 +79,7 @@ def conexion_para_procesamiento(conexion=None):
                 conexion_actual.info.transaction_status
                 != TransactionStatus.INTRANS
             ):
-                raise ValueError(
+                raise ErrorTransaccion(
                     "La conexión externa debe tener "
                     "una transacción activa."
                 )
@@ -78,7 +88,7 @@ def conexion_para_procesamiento(conexion=None):
                 conexion_actual.isolation_level
                 != IsolationLevel.REPEATABLE_READ
             ):
-                raise ValueError(
+                raise ErrorTransaccion(
                     "La conexión externa debe utilizar "
                     "REPEATABLE READ."
                 )
@@ -114,7 +124,33 @@ def convertir_json(valor):
 
     return valor
 
+def registrar_error_lote(
+    lote_id: int,
+    error_original: Exception,
+    conexion=None
+):
+    """
+    Registra el error de procesamiento del lote.
 
+    Si también falla el registro, conserva información
+    de ambas excepciones.
+    """
+
+    try:
+        marcar_lote_error(
+            lote_id=lote_id,
+            error_detalle=str(error_original),
+            conexion=conexion
+        )
+
+    except Exception as error_registro:
+
+        raise ErrorPersistencia(
+            f"Falló el procesamiento del lote {lote_id}: "
+            f"{error_original}. "
+            f"También falló el registro del estado ERROR: "
+            f"{error_registro}"
+        ) from error_original
 
 def procesar_lote_calculo(
     proyecto_id: int,
@@ -157,7 +193,7 @@ def procesar_lote_calculo(
             )
 
             if not elementos:
-                raise ValueError(
+                raise ErrorValidacion(
                     f"El proyecto {proyecto_id} no tiene elementos."
                 )
 
@@ -172,11 +208,10 @@ def procesar_lote_calculo(
             )
 
             if not informe_entrada.aprobado:
-                raise ValueError(
+                raise ErrorValidacion(
                     "Validación integral de entrada rechazada: "
                     f"{informe_entrada.como_dict()}"
                 )
-
             # 2. Consultar y validar las actividades.
             actividades_cache = {}
 
@@ -192,16 +227,13 @@ def procesar_lote_calculo(
                         )
                     )
 
-            # Validar después de completar la caché.
-            informe_actividades = validar_actividades_presupuesto(
-                actividades_cache
+            # Consultar masivamente los vanos necesarios.
+            vanos_por_elemento = consultar_vanos_para_calculo(
+                elementos,
+                actividades_por_elemento,
+                actividades_cache,
+                conexion_actual
             )
-
-            if not informe_actividades.aprobado:
-                raise ValueError(
-                    "Validación integral de actividades rechazada: "
-                    f"{informe_actividades.como_dict()}"
-                )
 
             # 3. Crear lote.
             lote = crear_lote_calculo(
@@ -227,11 +259,12 @@ def procesar_lote_calculo(
                         elementos,
                         actividades_por_elemento,
                         conexion=conexion_actual,
-                        actividades_cache=actividades_cache
+                        actividades_cache=actividades_cache,
+                        vanos_por_elemento=vanos_por_elemento
                     )
 
                     if not resultados:
-                        raise ValueError(
+                        raise ErrorCalculo(
                             "El motor no produjo resultados."
                         )
 
@@ -240,11 +273,10 @@ def procesar_lote_calculo(
                     )
 
                     if not informe_resultados.aprobado:
-                        raise ValueError(
+                        raise ErrorValidacion(
                             "Validación integral de resultados rechazada: "
                             f"{informe_resultados.como_dict()}"
                         )
-
                     # 5. Preparar resultados.
                     resultados_db = []
 
@@ -298,9 +330,9 @@ def procesar_lote_calculo(
 
                 # El savepoint interior ya fue revertido.
                 # La transacción exterior sigue disponible.
-                marcar_lote_error(
+                registrar_error_lote(
                     lote_id=lote_id,
-                    error_detalle=str(error),
+                    error_original=error,
                     conexion=conexion_actual
                 )
 
@@ -335,7 +367,7 @@ def procesar_lote_con_conexion_propia(
             )
 
             if not elementos:
-                raise ValueError(
+                raise ErrorValidacion(
                     f"El proyecto {proyecto_id} no tiene elementos."
                 )
 
@@ -350,7 +382,7 @@ def procesar_lote_con_conexion_propia(
             )
 
             if not informe_entrada.aprobado:
-                raise ValueError(
+                raise ErrorValidacion(
                     "Validación integral de entrada rechazada: "
                     f"{informe_entrada.como_dict()}"
                 )
@@ -368,29 +400,6 @@ def procesar_lote_con_conexion_propia(
                             conexion=conexion_validacion
                         )
                     )
-
-            # Validar después de consultar todas las actividades.
-            informe_actividades = validar_actividades_presupuesto(
-                actividades_cache
-            )
-
-            if not informe_actividades.aprobado:
-                raise ValueError(
-                    "Validación integral de actividades rechazada: "
-                    f"{informe_actividades.como_dict()}"
-                )
-
-            # Validar las actividades del snapshot actual.
-            informe_actividades = validar_actividades_presupuesto(
-                actividades_cache
-            )
-
-            if not informe_actividades.aprobado:
-                raise ValueError(
-                    "Validación integral de actividades rechazada: "
-                    f"{informe_actividades.como_dict()}"
-                )
-
 
     # 2. Crear y confirmar el lote mediante conexión propia.
     lote = crear_lote_calculo(
@@ -419,7 +428,7 @@ def procesar_lote_con_conexion_propia(
                 )
 
                 if not elementos:
-                    raise ValueError(
+                    raise ErrorValidacion(
                         f"El proyecto {proyecto_id} no tiene elementos."
                     )
 
@@ -445,37 +454,25 @@ def procesar_lote_con_conexion_propia(
                             )
                         )
 
-                # Validar las actividades consultadas.
-                informe_actividades = validar_actividades_presupuesto(
-                    actividades_cache
+                # Consultar masivamente los vanos necesarios.
+                vanos_por_elemento = consultar_vanos_para_calculo(
+                    elementos,
+                    actividades_por_elemento,
+                    actividades_cache,
+                    conexion_calculo
                 )
-
-                if not informe_actividades.aprobado:
-                    raise ValueError(
-                        "Validación integral de actividades rechazada: "
-                        f"{informe_actividades.como_dict()}"
-                    )
-
-                informe_actividades = validar_actividades_presupuesto(
-                    actividades_cache
-                )
-
-                if not informe_actividades.aprobado:
-                    raise ValueError(
-                        "Validación integral de actividades rechazada: "
-                        f"{informe_actividades.como_dict()}"
-                    )
 
                 # 4. Calcular cantidades.
                 resultados = calcular_proyecto_con_actividades(
                     elementos,
                     actividades_por_elemento,
                     conexion=conexion_calculo,
-                    actividades_cache=actividades_cache
+                    actividades_cache=actividades_cache,
+                    vanos_por_elemento=vanos_por_elemento
                 )
 
                 if not resultados:
-                    raise ValueError(
+                    raise ErrorCalculo(
                         "El motor no produjo resultados."
                     )
 
@@ -484,7 +481,7 @@ def procesar_lote_con_conexion_propia(
                 )
 
                 if not informe_resultados.aprobado:
-                    raise ValueError(
+                    raise ErrorValidacion(
                         "Validación integral de resultados rechazada: "
                         f"{informe_resultados.como_dict()}"
                     )
@@ -537,20 +534,10 @@ def procesar_lote_con_conexion_propia(
 
         # La transacción de cálculo ya fue revertida.
         # Registrar el error mediante una conexión independiente.
-        try:
-
-            marcar_lote_error(
-                lote_id=lote_id,
-                error_detalle=str(error)
-            )
-
-        except Exception as error_registro:
-
-            raise RuntimeError(
-                f"Falló el procesamiento del lote {lote_id}: "
-                f"{error}. También falló el registro del estado ERROR: "
-                f"{error_registro}"
-            ) from error
+        registrar_error_lote(
+            lote_id=lote_id,
+            error_original=error
+        )
 
         raise
 
@@ -604,6 +591,39 @@ def validar_asignaciones_actividades(elementos, actividades_por_elemento):
         )
 
     if errores:
-        raise ValueError(
+        raise ErrorValidacion(
             "Validación de asignaciones fallida. " + " | ".join(errores)
         )
+
+def consultar_vanos_para_calculo(
+    elementos,
+    actividades_por_elemento,
+    actividades_cache,
+    conexion
+):
+    """
+    Recupera en una sola consulta los vanos de los
+    elementos cuya actividad requiere descontarlos.
+    """
+
+    elementos_ids = []
+
+    for elemento in elementos:
+
+        codigo = actividades_por_elemento[elemento.id]
+        codigo_normalizado = codigo.strip().upper()
+
+        actividad = actividades_cache[codigo_normalizado]
+
+        if actividad["tipo_regla"] != "MURO":
+            continue
+
+        configuracion = actividad["regla_configuracion"]
+
+        if configuracion.get("descontar_vanos", False):
+            elementos_ids.append(elemento.id)
+
+    return consultar_vanos_elementos(
+        elementos_ids,
+        conexion=conexion
+    )

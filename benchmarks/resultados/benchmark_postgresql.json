@@ -1,0 +1,43 @@
+{
+  "base_datos": "presupuobra_test",
+  "tipo_benchmark": "motor_real_postgresql",
+  "repeticiones": 1,
+  "resultados": [
+    {
+      "elementos": 10,
+      "proyecto_id": 3,
+      "lote_id": 619,
+      "estado_lote": "FINALIZADO",
+      "resultados": 10,
+      "tiempo_segundos": 0.211091,
+      "elementos_por_segundo": 47.37
+    },
+    {
+      "elementos": 100,
+      "proyecto_id": 4,
+      "lote_id": 620,
+      "estado_lote": "FINALIZADO",
+      "resultados": 100,
+      "tiempo_segundos": 0.241105,
+      "elementos_por_segundo": 414.76
+    },
+    {
+      "elementos": 1000,
+      "proyecto_id": 5,
+      "lote_id": 621,
+      "estado_lote": "FINALIZADO",
+      "resultados": 1000,
+      "tiempo_segundos": 0.805922,
+      "elementos_por_segundo": 1240.81
+    },
+    {
+      "elementos": 10000,
+      "proyecto_id": 6,
+      "lote_id": 622,
+      "estado_lote": "FINALIZADO",
+      "resultados": 10000,
+      "tiempo_segundos": 7.229003,
+      "elementos_por_segundo": 1383.32
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 import ast
 import operator
 from decimal import Decimal, InvalidOperation
-
+from app.excepciones import ErrorFormula
 
 # Operadores matemáticos autorizados
 OPERADORES = {
@@ -11,12 +11,6 @@ OPERADORES = {
     ast.Mult: operator.mul,
     ast.Div: operator.truediv
 }
-
-
-class ErrorFormula(Exception):
-    """Error producido por una fórmula no válida."""
-    pass
-
 
 def evaluar_formula(expresion: str, parametros: dict) -> Decimal:
 
@@ -135,4 +129,12 @@ def evaluar_formula(expresion: str, parametros: dict) -> Decimal:
 
     resultado = evaluar_nodo(arbol.body)
 
-    return resultado.quantize(Decimal("0.0001"))
+    if not resultado.is_finite():
+        raise ErrorFormula("El resultado no es un número finito.")
+
+    try:
+        return resultado.quantize(Decimal("0.0001"))
+    except (InvalidOperation, ArithmeticError) as error:
+        raise ErrorFormula(
+            "No fue posible normalizar el resultado de la fórmula."
+        ) from error

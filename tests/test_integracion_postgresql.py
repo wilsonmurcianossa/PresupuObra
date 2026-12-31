@@ -705,7 +705,8 @@ def test_procesamiento_integral_marca_error_si_falla_persistencia(
         elementos,
         actividades_por_elemento,
         conexion=None,
-        actividades_cache=None
+        actividades_cache=None,
+        vanos_por_elemento=None
     ):
         return [
             ResultadoCantidad(
@@ -884,7 +885,8 @@ def test_procesamiento_conexion_propia_persiste_error(
         elementos,
         actividades_por_elemento,
         conexion=None,
-        actividades_cache=None
+        actividades_cache=None,
+        vanos_por_elemento=None
     ):
         return [
             ResultadoCantidad(
@@ -1080,14 +1082,16 @@ def test_serialization_failure_registra_lote_error(
         elementos,
         actividades_por_elemento,
         conexion=None,
-        actividades_cache=None
+        actividades_cache=None,
+        vanos_por_elemento=None
     ):
         # Ejecutar primero el cálculo real.
         resultados = calculador_original(
             elementos,
             actividades_por_elemento,
             conexion=conexion,
-            actividades_cache=actividades_cache
+            actividades_cache=actividades_cache,
+            vanos_por_elemento=vanos_por_elemento
         )
 
         # La conexión A ya tiene su snapshot REPEATABLE READ.
@@ -1191,3 +1195,231 @@ def test_serialization_failure_registra_lote_error(
     finally:
         conexion_verificacion.rollback()
         conexion_verificacion.close()
+
+
+def test_repositorio_persiste_lote_masivo_y_conserva_jsonb(conexion_test):
+    total_esperado = 1000
+
+    lote = crear_lote_calculo(
+        proyecto_id=1,
+        version_motor="TEST-COPY-001",
+        total_elementos=0,
+        observaciones="Prueba de persistencia masiva",
+        conexion=conexion_test,
+    )
+
+    lote_id = lote["id"]
+
+    resultados = []
+
+    for numero in range(total_esperado):
+        resultados.append({
+            "proyecto_id": 1,
+            "elemento_id": None,
+            "actividad_id": 1,
+            "descripcion": f"Resultado masivo {numero + 1}",
+            "cantidad_calculada": Decimal("10.50"),
+            "cantidad_ajustada": None,
+            "cantidad_final": Decimal("10.50"),
+            "unidad_medida_id": 2,
+            "parametros_calculo": {
+                "numero": numero + 1,
+                "origen": "PRUEBA_MASIVA",
+                "validacion": True,
+            },
+            "observaciones": f"Registro {numero + 1}",
+        })
+
+    lote_finalizado = guardar_y_finalizar_lote(
+        lote_id=lote_id,
+        resultados=resultados,
+        conexion=conexion_test,
+    )
+
+    assert lote_finalizado["estado"] == "FINALIZADO"
+    assert lote_finalizado["total_resultados"] == total_esperado
+
+    with conexion_test.cursor() as cursor:
+        cursor.execute(
+            """
+            SELECT
+                COUNT(*) AS total,
+                SUM(cantidad_final) AS suma_cantidades,
+                MIN((parametros_calculo->>'numero')::INTEGER) AS primero,
+                MAX((parametros_calculo->>'numero')::INTEGER) AS ultimo,
+                BOOL_AND(parametros_calculo->>'origen' = 'PRUEBA_MASIVA')
+                    AS jsonb_correcto
+            FROM construccion.cantidad_obra
+            WHERE lote_calculo_id = %s;
+            """,
+            (lote_id,),
+        )
+
+        datos = cursor.fetchone()
+
+    assert datos["total"] == total_esperado
+    assert datos["suma_cantidades"] == Decimal("10500.00")
+    assert datos["primero"] == 1
+    assert datos["ultimo"] == total_esperado
+    assert datos["jsonb_correcto"] is True
+
+
+def test_postgresql_copy_revierte_todo_si_falla_clave_foranea(conexion_test):
+    import json
+    import psycopg
+
+    lote = crear_lote_calculo(
+        proyecto_id=1,
+        version_motor="TEST-COPY-ROLLBACK",
+        total_elementos=0,
+        observaciones="Prueba COPY y rollback",
+        conexion=conexion_test,
+    )
+
+    lote_id = lote["id"]
+
+    sql_copy = """
+        COPY construccion.cantidad_obra (
+            proyecto_id,
+            lote_calculo_id,
+            actividad_id,
+            elemento_id,
+            formula_id,
+            descripcion,
+            cantidad_calculada,
+            cantidad_ajustada,
+            cantidad_final,
+            unidad_medida_id,
+            parametros_calculo,
+            observaciones
+        )
+        FROM STDIN
+    """
+
+    filas = [
+        (
+            1, lote_id, 1, None, None,
+            "Resultado válido",
+            10.00, None, 10.00, 2,
+            json.dumps({"origen": "COPY", "numero": 1}),
+            "Primera fila",
+        ),
+        (
+            1, lote_id, 999999, None, None,
+            "Resultado inválido",
+            20.00, None, 20.00, 2,
+            json.dumps({"origen": "COPY", "numero": 2}),
+            "Debe provocar error",
+        ),
+    ]
+
+    with pytest.raises(psycopg.errors.ForeignKeyViolation):
+        with conexion_test.transaction():
+            with conexion_test.cursor() as cursor:
+                with cursor.copy(sql_copy) as copia:
+                    for fila in filas:
+                        copia.write_row(fila)
+
+    with conexion_test.cursor() as cursor:
+        cursor.execute(
+            """
+            SELECT COUNT(*) AS total
+            FROM construccion.cantidad_obra
+            WHERE lote_calculo_id = %s;
+            """,
+            (lote_id,),
+        )
+        total = cursor.fetchone()["total"]
+
+        cursor.execute(
+            """
+            SELECT estado
+            FROM construccion.lote_calculo
+            WHERE id = %s;
+            """,
+            (lote_id,),
+        )
+        estado = cursor.fetchone()["estado"]
+
+    assert total == 0
+    assert estado == "PROCESANDO"
+
+
+def test_postgresql_copy_respeta_trigger_lote_finalizado(conexion_test):
+    import json
+    import psycopg
+
+    lote = crear_lote_calculo(
+        proyecto_id=1,
+        version_motor="TEST-COPY-TRIGGER",
+        total_elementos=0,
+        observaciones="Prueba COPY y trigger",
+        conexion=conexion_test,
+    )
+
+    lote_id = lote["id"]
+
+    # Finalizar el lote antes de intentar insertar.
+    with conexion_test.cursor() as cursor:
+        cursor.execute(
+            """
+            UPDATE construccion.lote_calculo
+            SET
+                estado = 'FINALIZADO',
+                fecha_fin = CURRENT_TIMESTAMP
+            WHERE id = %s;
+            """,
+            (lote_id,),
+        )
+
+    sql_copy = """
+        COPY construccion.cantidad_obra (
+            proyecto_id,
+            lote_calculo_id,
+            actividad_id,
+            elemento_id,
+            formula_id,
+            descripcion,
+            cantidad_calculada,
+            cantidad_ajustada,
+            cantidad_final,
+            unidad_medida_id,
+            parametros_calculo,
+            observaciones
+        )
+        FROM STDIN
+    """
+
+    fila = (
+        1, lote_id, 1, None, None,
+        "Intento de insertar en lote finalizado",
+        10.00, None, 10.00, 2,
+        json.dumps({"origen": "COPY_TRIGGER"}),
+        "Esta fila debe ser rechazada",
+    )
+
+    with pytest.raises(psycopg.errors.ObjectNotInPrerequisiteState):
+        with conexion_test.transaction():
+            with conexion_test.cursor() as cursor:
+                with cursor.copy(sql_copy) as copia:
+                    copia.write_row(fila)
+
+    with conexion_test.cursor() as cursor:
+        cursor.execute(
+            """
+            SELECT
+                l.estado,
+                COUNT(c.id) AS total
+            FROM construccion.lote_calculo l
+            LEFT JOIN construccion.cantidad_obra c
+                ON c.lote_calculo_id = l.id
+            WHERE l.id = %s
+            GROUP BY l.id, l.estado;
+            """,
+            (lote_id,),
+        )
+
+        resultado = cursor.fetchone()
+
+    assert resultado["estado"] == "FINALIZADO"
+    assert resultado["total"] == 0

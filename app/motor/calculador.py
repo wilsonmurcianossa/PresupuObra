@@ -11,6 +11,8 @@ from app.modelos.resultado_cantidad import ResultadoCantidad
 
 from app.repositorios.vanos import consultar_vanos_elemento
 from app.reglas.muros import calcular_area_neta_muro
+from app.excepciones import ErrorActividad, ErrorCalculo
+from app.excepciones import ErrorActividad, ErrorCalculo, ErrorFormula
 
 
 # Fórmulas geométricas configuradas en PostgreSQL
@@ -37,7 +39,7 @@ def calcular_elemento(elemento):
     configuracion = FORMULAS_POR_ELEMENTO.get(tipo)
 
     if configuracion is None:
-        raise ValueError(
+        raise ErrorCalculo(
             f"No existe una fórmula configurada para: {tipo}"
         )
 
@@ -48,7 +50,7 @@ def calcular_elemento(elemento):
 
     # 4. Verificar la magnitud de la unidad
     if formula["tipo_magnitud"] != configuracion["magnitud_esperada"]:
-        raise ValueError(
+        raise ErrorFormula(
             f"La fórmula {formula['codigo']} tiene una "
             f"magnitud incompatible: {formula['tipo_magnitud']}"
         )
@@ -133,7 +135,8 @@ def calcular_elemento_con_actividad(
     elemento,
     actividad_codigo,
     conexion=None,
-    actividad=None
+    actividad=None,
+    vanos_por_elemento=None
 ):
     """
     Calcula un elemento utilizando la actividad,
@@ -156,7 +159,7 @@ def calcular_elemento_con_actividad(
     if tipo_regla == "MURO":
 
         if elemento.tipo_elemento.strip().upper() != "MURO":
-            raise ValueError(
+            raise ErrorCalculo(
                 "La regla MURO solamente puede aplicarse "
                 "a elementos de tipo MURO."
             )
@@ -164,10 +167,18 @@ def calcular_elemento_con_actividad(
         configuracion = actividad["regla_configuracion"]
 
         if configuracion.get("descontar_vanos", False):
-            vanos = consultar_vanos_elemento(
-                elemento.id,
-                conexion=conexion
-            )
+
+            if vanos_por_elemento is not None:
+                vanos = vanos_por_elemento.get(
+                    elemento.id,
+                    []
+                )
+            else:
+                vanos = consultar_vanos_elemento(
+                    elemento.id,
+                    conexion=conexion
+                )
+
         else:
             vanos = []
 
@@ -189,10 +200,9 @@ def calcular_elemento_con_actividad(
             cantidad_total = datos_calculo["area_neta"]
 
         else:
-            raise ValueError(
+            raise ErrorCalculo(
                 f"Resultado de muro no soportado: {resultado_configurado}"
             )
-
 
         parametros_resultado = {
             "actividad_id": actividad["actividad_id"],
@@ -215,7 +225,7 @@ def calcular_elemento_con_actividad(
     elif tipo_regla == "FORMULA":
 
         if actividad["formula_codigo"] is None:
-            raise ValueError(
+            raise ErrorActividad(
                 "La regla FORMULA requiere una fórmula asociada."
             )
 
@@ -296,7 +306,8 @@ def calcular_proyecto_con_actividades(
     elementos,
     actividades_por_elemento,
     conexion=None,
-    actividades_cache=None
+    actividades_cache=None,
+    vanos_por_elemento=None
 ):
     """
     Calcula los elementos utilizando asignaciones explícitas
@@ -315,7 +326,7 @@ def calcular_proyecto_con_actividades(
         )
 
         if not actividad_codigo:
-            raise ValueError(
+            raise ErrorActividad(
                 f"El elemento {elemento.id} "
                 "no tiene una actividad asignada."
             )
@@ -330,7 +341,8 @@ def calcular_proyecto_con_actividades(
             elemento,
             actividad_codigo,
             conexion=conexion,
-            actividad=actividad
+            actividad=actividad,
+            vanos_por_elemento=vanos_por_elemento
         )
 
         resultados.append(resultado)

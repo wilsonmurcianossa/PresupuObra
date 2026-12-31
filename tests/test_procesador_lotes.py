@@ -3,6 +3,7 @@ from contextlib import nullcontext, contextmanager
 from unittest.mock import MagicMock, patch
 from types import SimpleNamespace
 import pytest
+from app.excepciones import ErrorPersistencia
 
 from app.motor.procesador_lotes import (
     procesar_lote_calculo
@@ -209,6 +210,47 @@ def test_error_durante_el_calculo():
 
         marcar_error.assert_called_once()
 
+
+def test_falla_registro_error_lote_conserva_error_original():
+
+    error_calculo = ValueError("Error original del cálculo")
+    error_registro = RuntimeError("Error al registrar estado ERROR")
+
+    with patch(
+        "app.motor.procesador_lotes.consultar_elementos_proyecto",
+        return_value=[crear_elemento_falso(1)]
+    ), patch(
+        "app.motor.procesador_lotes.consultar_actividad_activa",
+        return_value=crear_actividad_falsa()
+    ), patch(
+        "app.motor.procesador_lotes.crear_lote_calculo",
+        return_value=crear_lote_falso()
+    ), patch(
+        "app.motor.procesador_lotes.calcular_proyecto_con_actividades",
+        side_effect=error_calculo
+    ), patch(
+        "app.motor.procesador_lotes.marcar_lote_error",
+        side_effect=error_registro
+    ) as marcar_error:
+
+        with pytest.raises(ErrorPersistencia) as captura:
+
+            procesar_lote_calculo(
+                proyecto_id=1,
+                actividades_por_elemento={
+                    1: "MAM_MURO_001"
+                }
+            )
+
+        # Verificar que se intentó registrar el error.
+        marcar_error.assert_called_once()
+
+        # Verificar que se generó el error combinado.
+        assert "Error original del cálculo" in str(captura.value)
+        assert "Error al registrar estado ERROR" in str(captura.value)
+
+        # Verificar que se conserva la excepción original.
+        assert captura.value.__cause__ is error_calculo
 
 def test_error_durante_la_persistencia():
 

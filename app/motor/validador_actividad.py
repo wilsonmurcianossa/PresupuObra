@@ -1,3 +1,4 @@
+from app.excepciones import ErrorActividad
 
 def validar_actividad(actividad):
     """
@@ -6,10 +7,10 @@ def validar_actividad(actividad):
     """
 
     if not actividad["actividad_codigo"]:
-        raise ValueError("La actividad no tiene código.")
+        raise ErrorActividad("La actividad no tiene código.")
 
     if not actividad["regla_codigo"]:
-        raise ValueError(
+        raise ErrorActividad(
             "La actividad no tiene regla de medición activa."
         )
 
@@ -25,7 +26,7 @@ def validar_actividad(actividad):
         configuracion = actividad["regla_configuracion"]
 
         if not isinstance(configuracion, dict):
-            raise ValueError(
+            raise ErrorActividad(
                 "La configuración de la regla MURO no es válida."
             )
 
@@ -35,7 +36,7 @@ def validar_actividad(actividad):
         )
 
         if resultado not in {"AREA_BRUTA", "AREA_NETA"}:
-            raise ValueError(
+            raise ErrorActividad(
                 f"Resultado no permitido para MURO: {resultado}"
             )
 
@@ -50,12 +51,12 @@ def validar_actividad(actividad):
         )
 
         if not isinstance(descontar_vanos, bool):
-            raise ValueError(
+            raise ErrorActividad(
                 "descontar_vanos debe ser booleano."
             )
 
         if not isinstance(incluir_desperdicio, bool):
-            raise ValueError(
+            raise ErrorActividad(
                 "incluir_desperdicio debe ser booleano."
             )
 
@@ -65,12 +66,12 @@ def validar_actividad(actividad):
     if tipo_regla == "FORMULA":
 
         if actividad["formula_codigo"] is None:
-            raise ValueError(
+            raise ErrorActividad(
                 "La regla FORMULA requiere una fórmula asociada."
             )
 
         if not actividad["formula_activa"]:
-            raise ValueError(
+            raise ErrorActividad(
                 "La fórmula asociada está inactiva."
             )
 
@@ -78,7 +79,7 @@ def validar_actividad(actividad):
         unidad_formula = actividad["formula_unidad_codigo"]
 
         if unidad_actividad != unidad_formula:
-            raise ValueError(
+            raise ErrorActividad(
                 f"Unidad incompatible: actividad utiliza "
                 f"{unidad_actividad}, pero la fórmula produce "
                 f"{unidad_formula}."
@@ -88,7 +89,7 @@ def validar_actividad(actividad):
         magnitud_formula = actividad["formula_magnitud"]
 
         if magnitud_actividad != magnitud_formula:
-            raise ValueError(
+            raise ErrorActividad(
                 f"Magnitud incompatible: actividad utiliza "
                 f"{magnitud_actividad}, pero la fórmula produce "
                 f"{magnitud_formula}."
@@ -96,6 +97,6 @@ def validar_actividad(actividad):
 
         return True
 
-    raise ValueError(
+    raise ErrorActividad(
         f"Tipo de regla no reconocido: {tipo_regla}"
     )

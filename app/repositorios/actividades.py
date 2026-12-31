@@ -2,6 +2,7 @@
 from contextlib import nullcontext
 
 from app.database import obtener_conexion
+from app.excepciones import ErrorActividad
 
 
 def consultar_actividad_activa(
@@ -74,7 +75,7 @@ def consultar_actividad_activa(
             actividad = cursor.fetchone()
 
     if actividad is None:
-        raise ValueError(
+        raise ErrorActividad(
             f"No existe una actividad activa con código: {codigo}"
         )
 

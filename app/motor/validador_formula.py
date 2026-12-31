@@ -1,3 +1,4 @@
+from app.excepciones import ErrorFormula
 
 def validar_parametros_formula(formula, parametros_recibidos):
 
@@ -20,7 +21,7 @@ def validar_parametros_formula(formula, parametros_recibidos):
     ]
 
     if faltantes:
-        raise ValueError(
+        raise ErrorFormula(
             "Faltan parámetros para la fórmula "
             f"{formula['codigo']}: {faltantes}"
         )

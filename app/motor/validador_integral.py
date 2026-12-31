@@ -5,6 +5,7 @@ from typing import Optional
 from decimal import Decimal
 from app.motor.validador import validar_elemento
 from app.motor.validador_actividad import validar_actividad
+from app.excepciones import ErrorActividad
 
 class SeveridadValidacion(str, Enum):
     ERROR = "ERROR"
@@ -405,7 +406,7 @@ def validar_actividades_presupuesto(actividades):
         try:
             validar_actividad(actividad)
 
-        except (ValueError, KeyError, TypeError) as error:
+        except (ErrorActividad, ValueError, KeyError, TypeError) as error:
             informe.agregar(
                 codigo="VAL-ACT-006",
                 severidad="ERROR",
